@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install SDK deps
+        run: |
+          cd sdk
+          npm ci
+      - name: Build SDK
+        run: |
+          cd sdk
+          npm run build
+      - name: Run SDK smoke tests
+        run: |
+          cd sdk
+          npm run test:smoke
+
+  # Optional Move build step (requires Sui CLI on runner or self-hosted runner)
+  move-build:
+    runs-on: ubuntu-latest
+    if: ${{ env.SUI_CLI == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Sui CLI (skipped by default)
+        run: echo "Sui CLI step enabled via SUI_CLI=true on the runner"
+      - name: Build Move package
+        run: |
+          cd contracts/agentlore
+          sui move build
+      - name: Run Move tests
+        run: |
+          cd contracts/agentlore
+          sui move test

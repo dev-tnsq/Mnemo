@@ -1,0 +1,11 @@
+[package]
+name = "agentlore"
+edition = "2024"
+authors = ["AgentLore Team"]
+license = "Apache-2.0"
+
+[dependencies]
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/testnet" }
+
+[addresses]
+agentlore = "0x0"

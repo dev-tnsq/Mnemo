@@ -1,0 +1,41 @@
+# Node
+node_modules/
+npm-debug.log*
+package-lock.json
+yarn.lock
+
+# TypeScript / build
+dist/
+out/
+lib/
+coverage/
+*.tsbuildinfo
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Environment
+.env
+.env.*.local
+.env.local
+
+# Logs
+logs/
+*.log
+
+# Sui / Move
+build/
+*.mv
+Move.lock
+target/
+
+# Walrus / Seal / DB
+*.sqlite
+*.db
+
+# Misc
+*.pid
+pids/
+/.cache/
